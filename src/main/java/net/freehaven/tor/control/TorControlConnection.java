@@ -916,7 +916,7 @@ public class TorControlConnection implements TorControlCommands {
             throw new IOException("We should not be here. Contact the developers!");
 
         CreateHiddenServiceResult creationResult = new CreateHiddenServiceResult(result.get(0).msg.replace("ServiceID=", ""),
-                private_key.contains("NEW") ? result.get(1).msg.replace("PrivateKey=", "") : private_key);
+                private_key.startsWith("NEW") ? result.get(1).msg.replace("PrivateKey=", "") : private_key);
 
         /*
          * by asking for the service we just created, Tor is going to aquire a suitable
